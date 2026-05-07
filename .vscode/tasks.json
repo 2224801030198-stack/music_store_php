@@ -1,0 +1,23 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "php-lint-vnpay",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-l",
+				"frontend/PayLib.php",
+				"&&",
+				"php",
+				"-l",
+				"frontend/vnpay_create_payment.php"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$php"
+			],
+			"group": "test"
+		}
+	]
+}

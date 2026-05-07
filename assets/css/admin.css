@@ -1,0 +1,516 @@
+/* Simplified and modern admin panel styles */
+:root {
+  --admin-bg: #f9fafb; /* Light natural background */
+  --sidebar-bg: #f3f0ff; /* Soft purple for sidebar */
+  --accent: #a855f7; /* Modern purple accent */
+  --text-color: #1f2937; /* Neutral dark text */
+  --muted-text: #6b7280; /* Muted text */
+}
+
+body.admin {
+  background: var(--admin-bg);
+  color: var(--text-color);
+  font-family: "Poppins", sans-serif;
+}
+
+.admin-sidebar {
+  width: 240px;
+  background: var(--sidebar-bg);
+  color: var(--text-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+}
+
+.admin-sidebar h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.admin-sidebar .nav-item {
+  display: block;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-color);
+  background: transparent;
+  transition: background 0.3s;
+}
+
+.admin-sidebar .nav-item:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.admin-main {
+  margin-left: 240px;
+  padding: 24px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.admin-main h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.dashboard-stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dashboard-stats .card {
+  flex: 1;
+  min-width: 200px;
+  background: var(--sidebar-bg);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-stats .card h3 {
+  font-size: 1.2rem;
+  color: var(--text-color);
+  margin-bottom: 8px;
+}
+
+.dashboard-stats .card .value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Adjusted image size for admin panel */
+.admin-thumb {
+  width: 48px; /* Reduced width */
+  height: 48px; /* Reduced height */
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Adjusted chart size for admin panel */
+.admin-chart-card canvas {
+  max-width: 300px; /* Reduced maximum width */
+  height: auto; /* Maintain aspect ratio */
+  margin: 0 auto; /* Center the chart */
+  animation: chartFadeIn 1.5s ease-in-out; /* Smooth fade-in animation */
+}
+
+@keyframes chartFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Added icons and hover effects for chart legend */
+.chart-legend .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(90, 36, 120, 0.06);
+  transition:
+    background 0.3s,
+    transform 0.2s;
+}
+
+.chart-legend .legend-item:hover {
+  background: rgba(90, 36, 120, 0.12);
+  transform: scale(1.05);
+}
+
+.chart-legend .swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  flex: 0 0 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  background: rgba(150, 220, 255, 0.18);
+}
+
+.chart-legend .label {
+  color: var(--label-soft);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-legend .label::before {
+  content: "\1F4C8"; /* Chart icon */
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .admin-sidebar {
+    width: 200px;
+    padding: 12px;
+  }
+  .admin-sidebar h2 {
+    font-size: 1.2rem;
+  }
+  .admin-main {
+    margin-left: 200px;
+    padding: 16px;
+  }
+  .dashboard-stats {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dashboard-stats .card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .admin-sidebar {
+    width: 100%;
+    position: relative;
+    height: auto;
+  }
+  .admin-main {
+    margin-left: 0;
+    padding: 12px;
+  }
+  .dashboard-stats {
+    flex-direction: column;
+  }
+  .dashboard-stats .card {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+}
+
+/* ==================================================================================
+   ADMIN CHAT SUPPORT - Gradient Design
+   ================================================================================== */
+
+.chat-admin-container {
+  display: flex;
+  height: calc(100vh - 200px);
+  gap: 1rem;
+}
+
+/* Danh sách conversations - Gradient tím xanh */
+.conversations-list {
+  width: 350px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+}
+
+.conversations-list .p-3 {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.conversations-list h5 {
+  color: white;
+  font-weight: 700;
+}
+.conversations-list small {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.conversation-item {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s;
+  color: white;
+}
+
+.conversation-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  transform: translateX(5px);
+}
+
+.conversation-item.active {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-left: 4px solid #ffd700;
+}
+
+.conversation-item .name {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: white;
+}
+.conversation-item .preview {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.conversation-item small {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Panel tin nhắn - Gradient cam hồng */
+.chat-messages-panel {
+  flex: 1;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(245, 87, 108, 0.3);
+  overflow: hidden;
+}
+
+.chat-messages-header {
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-messages-header h5 {
+  color: white;
+  font-weight: 700;
+  margin: 0;
+}
+.chat-messages-header small {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.chat-messages-body {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Tin nhắn */
+.chat-message {
+  margin-bottom: 1.5rem;
+  display: flex;
+  position: relative;
+}
+.chat-message.customer {
+  justify-content: flex-start;
+}
+.chat-message.admin {
+  justify-content: flex-end;
+}
+
+.message-bubble {
+  max-width: 70%;
+  padding: 1rem 1.5rem;
+  border-radius: 20px;
+  position: relative;
+  padding-right: 45px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: messageSlideIn 0.3s ease;
+}
+
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-message.customer .message-bubble {
+  background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
+  color: #333;
+  border-bottom-left-radius: 5px;
+}
+
+.chat-message.admin .message-bubble {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-bottom-right-radius: 5px;
+}
+
+.message-sender-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #667eea;
+  margin-bottom: 0.4rem;
+  opacity: 0.9;
+}
+
+.message-time {
+  font-size: 0.7rem;
+  margin-top: 0.5rem;
+  opacity: 0.7;
+}
+
+.message-delete-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 26px;
+  text-align: center;
+  font-weight: bold;
+  transition: all 0.3s;
+  opacity: 0;
+  box-shadow: 0 2px 8px rgba(238, 90, 111, 0.4);
+}
+
+.chat-message:hover .message-delete-btn {
+  opacity: 1;
+}
+.message-delete-btn:hover {
+  transform: scale(1.15) rotate(90deg);
+  box-shadow: 0 4px 12px rgba(238, 90, 111, 0.6);
+}
+
+/* Form nhập tin nhắn */
+.chat-input-form {
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  gap: 0.75rem;
+}
+
+.chat-input-form input {
+  flex: 1;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 25px;
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  outline: none;
+  transition: all 0.3s;
+}
+
+.chat-input-form input:focus {
+  border-color: white;
+  background: white;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+}
+
+.chat-input-form button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.chat-input-form button:hover {
+  transform: scale(1.1) rotate(15deg);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.6);
+}
+
+.empty-chat {
+  text-align: center;
+  padding: 4rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.empty-chat i {
+  font-size: 4rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1rem;
+}
+
+/* Nút xóa conversation */
+.conv-delete-btn {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(238, 90, 111, 0.3);
+}
+
+.conv-delete-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(238, 90, 111, 0.5);
+}
+
+/* Header buttons */
+.chat-messages-header .btn-outline-warning {
+  border: 2px solid white;
+  color: white;
+  background: transparent;
+}
+
+.chat-messages-header .btn-outline-warning:hover {
+  background: white;
+  color: #667eea;
+}
+
+.chat-messages-header .btn-outline-danger {
+  border: 2px solid white;
+  color: white;
+  background: transparent;
+}
+
+.chat-messages-header .btn-outline-danger:hover {
+  background: white;
+  color: #ee5a6f;
+}
+
+/* Scrollbar styling */
+.conversations-list::-webkit-scrollbar,
+.chat-messages-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.conversations-list::-webkit-scrollbar-track,
+.chat-messages-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.conversations-list::-webkit-scrollbar-thumb,
+.chat-messages-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.conversations-list::-webkit-scrollbar-thumb:hover,
+.chat-messages-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}

@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hóa đơn #194</title>
+    <style>
+        /* Loại bỏ @font-face để tránh lỗi dompdf */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "DejaVu Sans", sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #1a202c;
+            padding: 20px;
+        }
+        .invoice-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 30px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .company-info h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .company-info p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+        .invoice-details {
+            text-align: right;
+        }
+        .invoice-details h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        .invoice-details p {
+            font-size: 13px;
+            margin: 3px 0;
+        }
+        .info-section {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 30px;
+        }
+        .info-box {
+            flex: 1;
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #e2e8f0;
+        }
+        .info-box h3 {
+            color: #2d3748;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .info-box p {
+            color: #4a5568;
+            font-size: 13px;
+            margin: 5px 0;
+            line-height: 1.5;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #10b981;
+            color: white;
+            margin-top: 8px;
+        }
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .items-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .items-table thead th {
+            padding: 15px 8px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .items-table thead th:nth-child(3),
+        .items-table thead th:nth-child(4),
+        .items-table thead th:nth-child(5) {
+            text-align: right;
+        }
+        .items-table thead th:nth-child(3) {
+            text-align: center;
+        }
+        .items-table tbody tr:last-child {
+            border-bottom: none;
+        }
+        .total-section {
+            text-align: right;
+            margin-bottom: 30px;
+        }
+        .total-row {
+            display: flex;
+            justify-content: flex-end;
+            padding: 10px 0;
+            font-size: 15px;
+        }
+        .total-row .label {
+            width: 150px;
+            text-align: right;
+            color: #4a5568;
+            font-weight: 500;
+            margin-right: 20px;
+        }
+        .total-row .value {
+            width: 180px;
+            text-align: right;
+            color: #2d3748;
+            font-weight: 600;
+        }
+        .total-row.grand-total {
+            border-top: 3px solid #667eea;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+        .total-row.grand-total .label {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        .total-row.grand-total .value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        .notes {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+        .notes h3 {
+            color: #78350f;
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .notes p {
+            color: #92400e;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            color: #718096;
+            font-size: 12px;
+        }
+        .footer p {
+            margin: 5px 0;
+        }
+        .footer .highlight {
+            color: #667eea;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="invoice-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="company-info">
+                    <h1>🎵 MUSIC STORE</h1>
+                    <p>Cửa hàng nhạc cụ uy tín hàng đầu Việt Nam</p>
+                    <p>Địa chỉ: 123 Đường Âm Nhạc, Q.1, TP.HCM</p>
+                    <p>Hotline: 1900 xxxx | Email: support@musicstore.vn</p>
+                </div>
+                <div class="invoice-details">
+                    <h2>HÓA ĐƠN</h2>
+                    <p><strong>Mã HĐ:</strong> MUS000194</p>
+                    <p><strong>Ngày:</strong> 11/12/2025 14:35</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer & Order Info -->
+        <div class="info-section">
+            <div class="info-box">
+                <h3>Thông tin khách hàng</h3>
+                <p><strong>Họ tên:</strong> </p>
+                <p><strong>Email:</strong> 2224801030198@student.tdmu.edu.vn</p>
+                <p><strong>Số điện thoại:</strong> N/A</p>
+                <p><strong>Địa chỉ giao hàng:</strong><br>123 abc</p>
+            </div>
+            <div class="info-box">
+                <h3>Thông tin đơn hàng</h3>
+                <p><strong>Mã đơn:</strong> #194</p>
+                <p><strong>Ngày đặt:</strong> 11/12/2025 14:35</p>
+                <p><strong>Phương thức TT:</strong> vnpay</p>
+                <p><strong>Trạng thái:</strong></p>
+                <span class="status-badge">Hoàn thành</span>
+            </div>
+        </div>
+
+        <!-- Items Table -->
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th style="width: 50px;">STT</th>
+                    <th>Sản phẩm</th>
+                    <th style="width: 80px;">SL</th>
+                    <th style="width: 120px;">Đơn giá</th>
+                    <th style="width: 130px;">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+            <tr style="border-bottom: 1px solid #e2e8f0;">
+                <td style="padding: 12px 8px; color: #4a5568;">1</td>
+                <td style="padding: 12px 8px; color: #2d3748; font-weight: 500;">Guitar Acoustic Yamaha F310</td>
+                <td style="padding: 12px 8px; text-align: center; color: #4a5568;">1</td>
+                <td style="padding: 12px 8px; text-align: right; color: #4a5568;">2,500,000 đ</td>
+                <td style="padding: 12px 8px; text-align: right; color: #2d3748; font-weight: 600;">2,500,000 đ</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <!-- Total Section -->
+        <div class="total-section">
+            <div class="total-row">
+                <div class="label">Tạm tính:</div>
+                <div class="value">2,500,000 đ</div>
+            </div>
+            <div class="total-row">
+                <div class="label">Phí vận chuyển:</div>
+                <div class="value">0 đ</div>
+            </div>
+            <div class="total-row grand-total">
+                <div class="label">TỔNG CỘNG:</div>
+                <div class="value">2,500,000 đ</div>
+            </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="notes">
+            <h3>📝 Lưu ý:</h3>
+            <p>
+                ✓ Vui lòng kiểm tra kỹ sản phẩm khi nhận hàng<br>
+                ✓ Bảo hành theo chính sách của nhà sản xuất<br>
+                ✓ Liên hệ ngay với chúng tôi nếu có bất kỳ thắc mắc nào<br>
+                ✓ Cảm ơn quý khách đã tin tưởng và ủng hộ Music Store!
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong class="highlight">MUSIC STORE</strong> - Nơi âm nhạc bắt đầu</p>
+            <p>Hotline: <strong>1900 xxxx</strong> | Email: <strong>support@musicstore.vn</strong></p>
+            <p>Website: <strong>www.musicstore.vn</strong></p>
+            <p style="margin-top: 15px; color: #a0aec0;">© 2025 Music Store. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>
